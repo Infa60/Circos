@@ -55,9 +55,12 @@ def generate_articles_karyotype(
         s = str(ref).strip()
         if not s:
             return s
-        # Replace special characters with dashes/underscores for Circos safety
-        # (Though labels can contain spaces, cleaner strings avoid parsing errors)
-        s = re.sub(r"[^\w\.,&]", "-", s)
+        # Karyotype fields are whitespace-delimited, so spaces cannot stay in the label.
+        # Real hyphens (e.g. "Bar-Haim") are encoded as "~", then spaces and other
+        # special characters as "-". label_format in circos.conf decodes both
+        # ("-" -> space, "~" -> "-"), so the plot shows "Bar-Haim et al., 2004".
+        s = s.replace("-", "~")
+        s = re.sub(r"[^\w\.,&~]", "-", s)
         s = re.sub(r"_+", "_", s)
         return s
 

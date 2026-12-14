@@ -81,6 +81,29 @@ Here is a breakdown of what each script does and why it is useful:
 
 ---
 
+## Full pipeline in one command (Figure 3)
+
+`run_pipeline.py` runs every step, from the Excel file to the final PDF:
+
+1. `main.py`: Circos input files and `circos.conf` in `OUTPUT_DIR` (set at the top of `main.py`).
+2. Circos (Perl): `circos.svg` / `circos.png`.
+3. `circos_postprocess.py`: `circos_final.svg`, with the finishing steps that used to be done by hand in Inkscape
+   (transparent background, ribbons at opacity 0.7, "Unspecified" labels, curved category titles on a white ring,
+   counts centred in their segment in white or black depending on the segment colour).
+4. Inkscape: `circos_final.pdf`, cropped to the drawing.
+
+```cmd
+conda activate circos
+cd "C:\Users\bourgema\OneDrive - Université de Genève\Documents\ENABLE\Review\Circos"
+python run_pipeline.py
+```
+`--skip-main` reuses the files already in `OUTPUT_DIR` (steps 2 to 4 only). Paths to Perl, Circos and Inkscape are set at the top of `run_pipeline.py`.
+
+Labels: karyotype fields cannot contain spaces, so `circos_make_articles_data.py` writes spaces as `-` and real hyphens as `~`
+(`Bar~Haim-et-al.,-2004`); `label_format` in `circos.conf` decodes them when drawing (`Bar-Haim et al., 2004`).
+
+---
+
 ## Pipeline Workflow
 
 1.  *(Optional)* Run `circos_extract_name_bibfile.py` to create a clean list of short references from your `.bib` file to include in your main Excel tracking sheet.

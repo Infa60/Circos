@@ -54,7 +54,7 @@ COL_ART = "ArtNb"  # Article ID column name
 COL_REF = "ref"  # Reference column name
 
 # 2. OUTPUT PARAMETERS
-OUTPUT_DIR = r"C:\Circos_project\Circos_review_final"
+OUTPUT_DIR = r"C:\Circos_project\Circos_review_final_v12"
 
 # 3. SCALING PARAMETERS (VISUALIZATION)
 # Min/max visual size of sections (independent of the actual number of articles)

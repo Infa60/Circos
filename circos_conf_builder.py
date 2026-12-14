@@ -156,6 +156,9 @@ show_tick_labels = no
     label_with_tag = no
     label_size     = 17
     label_parallel = no
+    # Karyotype labels cannot contain spaces: "-" encodes a space and "~" a real hyphen
+    # (see normalize_ref in circos_make_articles_data.py). Decoded here at drawing time.
+    label_format   = eval(my $s = var(label); $s =~ tr{{-~}}{{ -}}; $s)
 </ideogram>
 
 # ----------------------------------------------
